@@ -5,101 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attaques ransomware en Suisse | Digiprotect</title>
 <meta name="description" content="Statistiques des attaques ransomware visant des organisations suisses, mises à jour chaque jour.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=hanken-grotesk:400,500,600|schibsted-grotesk:500,600&display=swap" rel="stylesheet">
 <style>
-  /* Couleurs : changez ces valeurs pour les accorder au site Digiprotect */
+  /* Couleurs reprises du site digiprotect.ch */
   :root {
-    color-scheme: light;
-    --fond: #ffffff;
-    --fond-carte: #f6f7f9;
-    --texte: #14181f;
-    --texte-secondaire: #5b6472;
-    --trait: #e3e6eb;
-    --accent: #1d5fbf;        /* couleur des barres */
-    --accent-clair: #dbe6f6;  /* survol */
-    --hausse: #b3261e;
-    --baisse: #1e7a3c;
+    color-scheme: dark;
+    --fond: #040a14;
+    --fond-carte: #0a1626;
+    --fond-carte-survol: #0e1d33;
+    --texte: #ecf1f7;
+    --texte-secondaire: #93a3b8;
+    --texte-doux: #b4c2d3;
+    --trait: rgba(169, 203, 234, 0.14);
+    --bleu: #1e6aab;
+    --bleu-clair: #a9cbea;
+    --barre: #3a86d0;
+    --barre-survol: #a9cbea;
+    --rouge: #e5372f;
+    --hausse: #ff7a72;
+    --baisse: #5fd38d;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--fond); color: var(--texte);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 16px; line-height: 1.5; }
-  .page { max-width: 1080px; margin: 0 auto; padding: 32px 20px 40px; }
-  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; font-weight: 650; letter-spacing: -0.01em; }
-  h2 { font-size: 1.15rem; margin: 0 0 4px; font-weight: 620; }
-  .intro { color: var(--texte-secondaire); margin: 0 0 28px; max-width: 720px; }
-  .indicateurs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
-  .tuile { background: var(--fond-carte); border-radius: 10px; padding: 18px 18px 16px; }
-  .tuile .valeur { font-size: 2rem; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .tuile .libelle { color: var(--texte-secondaire); font-size: 0.9rem; margin-top: 6px; }
-  .tuile .detail { font-size: 0.85rem; margin-top: 6px; color: var(--texte-secondaire); }
+    font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 48px 20px 48px; position: relative; }
+  .page::before { content: ""; position: absolute; inset: -40px 0 auto 0; height: 420px; pointer-events: none;
+    background: radial-gradient(600px 260px at 15% 0%, rgba(30, 106, 171, 0.28), transparent 70%); }
+  .surtitre { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--bleu-clair); margin-bottom: 14px; }
+  .point { width: 8px; height: 8px; border-radius: 50%; background: var(--rouge); box-shadow: 0 0 0 0 rgba(229, 55, 47, 0.6); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(229, 55, 47, 0.55); } 70% { box-shadow: 0 0 0 9px rgba(229, 55, 47, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 55, 47, 0); } }
+  h1 { position: relative; font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 2.9rem; line-height: 1.1;
+    margin: 0 0 16px; font-weight: 500; letter-spacing: -0.015em; }
+  h1 em { font-style: normal; color: var(--bleu-clair); }
+  h2 { font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 1.3rem; margin: 0 0 4px; font-weight: 500; }
+  .intro { position: relative; color: var(--texte-doux); margin: 0 0 22px; max-width: 720px; font-size: 1.1rem; }
+  .avertissement { position: relative; display: flex; gap: 14px; align-items: flex-start; max-width: 820px; margin: 0 0 36px;
+    padding: 16px 18px; border-radius: 12px; background: rgba(30, 106, 171, 0.12); border: 1px solid rgba(169, 203, 234, 0.22); }
+  .avertissement svg { flex: none; margin-top: 2px; }
+  .avertissement p { margin: 0; color: var(--texte-doux); font-size: 0.98rem; }
+  .avertissement strong { color: var(--texte); font-weight: 600; }
+  .indicateurs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .tuile { background: var(--fond-carte); border: 1px solid var(--trait); border-radius: 14px; padding: 20px 20px 18px;
+    transition: transform .25s ease, border-color .25s ease, background-color .25s ease; }
+  .tuile:hover { transform: translateY(-3px); border-color: rgba(169, 203, 234, 0.35); background: var(--fond-carte-survol); }
+  .tuile .valeur { font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 2.4rem; font-weight: 500;
+    line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .tuile .libelle { color: var(--texte-secondaire); font-size: 0.92rem; margin-top: 8px; }
+  .tuile .detail { font-size: 0.86rem; margin-top: 8px; color: var(--texte-secondaire); }
   .hausse { color: var(--hausse); font-weight: 600; }
   .baisse { color: var(--baisse); font-weight: 600; }
-  .bloc { border: 1px solid var(--trait); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-  .bloc-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-  .sous-titre { color: var(--texte-secondaire); font-size: 0.9rem; margin: 0; }
-  .bascule { background: none; border: 1px solid var(--trait); border-radius: 6px; padding: 5px 10px;
-    font: inherit; font-size: 0.85rem; color: var(--texte-secondaire); cursor: pointer; }
-  .bascule:hover, .bascule:focus-visible { color: var(--texte); border-color: var(--texte-secondaire); }
+  .bloc { background: var(--fond-carte); border: 1px solid var(--trait); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+  .bloc-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .sous-titre { color: var(--texte-secondaire); font-size: 0.92rem; margin: 0; }
+  .bascule { background: transparent; border: 1px solid var(--trait); border-radius: 10px; padding: 6px 12px;
+    font: inherit; font-size: 0.85rem; color: var(--texte-secondaire); cursor: pointer; transition: color .2s, border-color .2s; }
+  .bascule:hover, .bascule:focus-visible { color: var(--texte); border-color: var(--bleu-clair); outline: none; }
   .graphique { position: relative; width: 100%; }
-  .graphique svg { display: block; width: 100%; height: auto; overflow: visible; }
   .graphique[hidden] { display: none; }
+  .graphique svg { display: block; width: 100%; height: auto; overflow: visible; }
   .graphique text { font-family: inherit; fill: var(--texte-secondaire); font-size: 12px; }
-  .graphique .etiquette { fill: var(--texte); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .barre { fill: var(--accent); pointer-events: none; }
-  .zone:hover + .barre, .zone:focus + .barre { fill: #164a96; }
+  .graphique .etiquette { fill: var(--texte); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .barre { fill: var(--barre); pointer-events: none; transition: fill .15s ease; }
+  .zone:hover + .barre, .zone:focus + .barre { fill: var(--barre-survol); }
   .zone { fill: transparent; cursor: default; outline: none; }
   .grille { stroke: var(--trait); stroke-width: 1; }
-  .infobulle { position: absolute; pointer-events: none; background: var(--texte); color: #fff;
-    font-size: 0.85rem; padding: 6px 10px; border-radius: 6px; white-space: nowrap;
+  .base { stroke: rgba(169, 203, 234, 0.35); stroke-width: 1; }
+  .anim .barre { transform-box: fill-box; transform: scaleY(0); transform-origin: bottom; }
+  .anim .groupes .barre { transform: scaleX(0); transform-origin: left; }
+  .anim.visible .barre { transform: none; transition: transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), fill .15s ease 0s; }
+  .infobulle { position: absolute; pointer-events: none; background: #ecf1f7; color: #040a14;
+    font-size: 0.85rem; padding: 7px 11px; border-radius: 8px; white-space: nowrap;
     transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .12s; }
   .infobulle.visible { opacity: 1; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--trait); }
   th:last-child, td:last-child { text-align: right; }
   th { color: var(--texte-secondaire); font-weight: 600; }
-  .tableau { max-height: 340px; overflow: auto; }
+  .tableau { max-height: 360px; overflow: auto; }
   [hidden] { display: none !important; }
-  .methode { color: var(--texte-secondaire); font-size: 0.88rem; margin-top: 24px; max-width: 820px; }
-  .methode p { margin: 0 0 8px; }
-  .methode a { color: inherit; }
-  .erreur { padding: 20px; background: var(--fond-carte); border-radius: 10px; }
-  @media (max-width: 820px) { .indicateurs { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 1.5rem; } }
-  @media (max-width: 420px) { .tuile .valeur { font-size: 1.6rem; } }
+  .apparait { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .apparait.visible { opacity: 1; transform: none; }
+  .methode { color: var(--texte-secondaire); font-size: 0.9rem; margin-top: 28px; max-width: 820px; }
+  .methode p { margin: 0 0 10px; }
+  .methode strong { color: var(--texte-doux); }
+  .methode a { color: var(--bleu-clair); }
+  .erreur { padding: 20px; background: var(--fond-carte); border-radius: 12px; }
+  @media (max-width: 820px) { .indicateurs { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 2rem; } }
+  @media (max-width: 420px) { .tuile .valeur { font-size: 1.8rem; } .bloc { padding: 18px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .apparait, .anim .barre { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .point { animation: none; } .tuile { transition: none; }
+  }
 </style>
 </head>
 <body>
 <main class="page">
-  <h1>Les attaques ransomware en Suisse</h1>
-  <p class="intro">Combien d'organisations suisses ont été revendiquées par des groupes de hackers ces derniers mois, et quels groupes sont les plus actifs. Les chiffres sont mis à jour chaque jour.</p>
+  <div class="surtitre"><span class="point"></span>Mis à jour chaque jour</div>
+  <h1>Les attaques <em>ransomware</em> en Suisse</h1>
+  <p class="intro">Combien d'organisations suisses ont été revendiquées par des groupes de hackers ces derniers mois, et quels groupes sont les plus actifs.</p>
+  <div class="avertissement" role="note">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#a9cbea" stroke-width="1.8"/><path d="M12 10.5v6" stroke="#a9cbea" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.1" fill="#a9cbea"/></svg>
+    <p><strong>Ces chiffres concernent uniquement les attaques par ransomware</strong>, c'est-à-dire les cas où des hackers bloquent ou volent les données d'une organisation puis exigent une rançon. Ils ne comptent pas les autres cyberattaques et fraudes (phishing, fraude au président, piratage de comptes, fausses factures…), qui sont bien plus nombreuses.</p>
+  </div>
 
   <div id="contenu">
-    <section class="indicateurs" aria-label="Chiffres clés">
+    <section class="indicateurs apparait" aria-label="Chiffres clés">
       <div class="tuile"><div class="valeur" id="k12">–</div><div class="libelle">victimes suisses sur les 12 derniers mois</div><div class="detail" id="kevo"></div></div>
       <div class="tuile"><div class="valeur" id="k30">–</div><div class="libelle">victimes sur les 30 derniers jours</div></div>
       <div class="tuile"><div class="valeur" id="kgr">–</div><div class="libelle">groupes de hackers actifs en Suisse sur 12 mois</div></div>
       <div class="tuile"><div class="valeur" id="kpart">–</div><div class="libelle">des victimes recensées dans le monde sur 12 mois</div></div>
     </section>
 
-    <section class="bloc">
+    <section class="bloc apparait">
       <div class="bloc-tete">
         <div><h2>Victimes par mois</h2><p class="sous-titre">Organisations suisses revendiquées, sur les 24 derniers mois</p></div>
         <button class="bascule" data-cible="mois">Voir le tableau</button>
       </div>
-      <div class="graphique" id="graphique-mois"></div>
+      <div class="graphique anim" id="graphique-mois"></div>
       <div class="tableau" id="tableau-mois" hidden></div>
     </section>
 
-    <section class="bloc">
+    <section class="bloc apparait">
       <div class="bloc-tete">
         <div><h2>Groupes les plus actifs en Suisse</h2><p class="sous-titre">Nombre de victimes suisses par groupe, sur les 12 derniers mois</p></div>
         <button class="bascule" data-cible="groupes">Voir le tableau</button>
       </div>
-      <div class="graphique" id="graphique-groupes"></div>
+      <div class="graphique anim" id="graphique-groupes"></div>
       <div class="tableau" id="tableau-groupes" hidden></div>
     </section>
   </div>
 
-  <div class="methode">
+  <div class="methode apparait">
     <p><strong>Méthode.</strong> Les chiffres reposent sur les annonces que les groupes de hackers publient sur leurs propres sites pour faire pression sur leurs victimes. Une organisation est comptée comme suisse si son site est en .ch ou .swiss, si l'annonce mentionne la Suisse, ou si son nom correspond exactement à une entreprise inscrite au registre du commerce. Une même victime annoncée plusieurs fois n'est comptée qu'une fois.</p>
     <p>Il s'agit d'une estimation : ces annonces ne sont pas vérifiées et beaucoup d'attaques ne sont jamais rendues publiques (par exemple lorsque la rançon est payée). Le nombre réel de victimes est donc plus élevé. Aucune victime n'est nommée sur cette page.</p>
     <p>Source des données : <a href="https://www.ransomlook.io" target="_blank" rel="noopener">RansomLook</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, analysées par Digiprotect. <span id="maj"></span></p>
@@ -168,18 +207,20 @@
     var tip = infobulle(conteneur);
     var premierJanv = donnees.findIndex(function (x) { return x.mois.slice(5) === "01"; });
     if (premierJanv < 0) premierJanv = 99;
+    var premierLabel = donnees.findIndex(function (x) { return (+x.mois.slice(5) - 1) % tous === 0; });
     donnees.forEach(function (x, i) {
       var cx = g + slot * i + slot / 2, bh = (x.victimes / haut) * hauteur, y0 = h + hauteur;
       var zone = el("rect", { x: g + slot * i, y: h, width: slot, height: hauteur, class: "zone", tabindex: 0,
         "aria-label": moisLong(x.mois) + " : " + pluriel(x.victimes, "victime") }, svg);
-      if (bh > 0) el("path", { d: cheminColonne(cx - bw / 2, y0 - bh, bw, bh), class: "barre" }, svg);
+      if (bh > 0) el("path", { d: cheminColonne(cx - bw / 2, y0 - bh, bw, bh), class: "barre", style: "--d:" + (i * 25) + "ms" }, svg);
       else el("rect", { x: cx - bw / 2, y: y0 - 1, width: bw, height: 1, class: "barre" }, svg);
       var mm = x.mois.split("-")[1];
-      if (i % tous === 0 || donnees.length <= 13) {
+      var etiquetee = (+mm - 1) % tous === 0 || donnees.length <= 13;
+      if (etiquetee) {
         var lt = el("text", { x: cx, y: H - b + 18, "text-anchor": "middle" }, svg);
         lt.textContent = moisCourt(x.mois);
       }
-      if (mm === "01" || (i === 0 && premierJanv >= 3)) {
+      if (etiquetee && (mm === "01" || (premierLabel === i && premierJanv - i >= 3))) {
         var an = el("text", { x: cx, y: H - b + 33, "text-anchor": "middle" }, svg);
         an.textContent = x.mois.split("-")[0];
       }
@@ -192,7 +233,7 @@
       zone.addEventListener("mouseleave", tip.cacher);
       zone.addEventListener("blur", tip.cacher);
     });
-    el("line", { x1: g, x2: W - d, y1: h + hauteur, y2: h + hauteur, stroke: "#9aa3af", "stroke-width": 1 }, svg);
+    el("line", { x1: g, x2: W - d, y1: h + hauteur, y2: h + hauteur, class: "base" }, svg);
     conteneur.appendChild(svg);
   }
 
@@ -202,7 +243,7 @@
     if (!lignes.length) { conteneur.textContent = "Aucune victime détectée sur la période."; return; }
     var W = Math.max(300, conteneur.clientWidth), ligne = 34, g = W < 600 ? 96 : 170, d = 40, H = lignes.length * ligne + 4;
     var max = Math.max.apply(null, lignes.map(function (x) { return x.victimes; }));
-    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Groupes les plus actifs en Suisse sur 12 mois" });
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", class: "groupes", "aria-label": "Groupes les plus actifs en Suisse sur 12 mois" });
     var tip = infobulle(conteneur), bh = 20;
     lignes.forEach(function (x, i) {
       var y = i * ligne + (ligne - bh) / 2, w = Math.max(2, (x.victimes / max) * (W - g - d));
@@ -211,7 +252,7 @@
       nom.textContent = x.groupe.length > lim ? x.groupe.slice(0, lim - 1) + "…" : x.groupe;
       var zone = el("rect", { x: 0, y: i * ligne, width: W, height: ligne, class: "zone", tabindex: 0,
         "aria-label": x.groupe + " : " + pluriel(x.victimes, "victime") }, svg);
-      el("path", { d: cheminLigne(g, y, w, bh), class: "barre" }, svg);
+      el("path", { d: cheminLigne(g, y, w, bh), class: "barre", style: "--d:" + (i * 60) + "ms" }, svg);
       var val = el("text", { x: g + w + 8, y: y + bh / 2 + 4, class: "etiquette" }, svg);
       val.textContent = nf.format(x.victimes);
       function montrer() {
@@ -243,13 +284,51 @@
   var minuteur;
   window.addEventListener("resize", function () { clearTimeout(minuteur); minuteur = setTimeout(function () { dessiner(); envoyerHauteur(); }, 150); });
 
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ecrire(id, v, dec, suffixe) {
+    document.getElementById(id).textContent = (dec ? v.toFixed(dec).replace(".", ",") : nf.format(Math.round(v))) + suffixe;
+  }
+  // Les chiffres défilent de 0 à leur valeur quand les tuiles apparaissent
+  var compteurs = [];
+  function compter(id, cible, dec, suffixe) {
+    ecrire(id, calme ? cible : 0, dec, suffixe);
+    if (!calme) compteurs.push(function () {
+      var t0 = null, duree = 1100;
+      function pas(t) {
+        if (t0 === null) t0 = t;
+        var x = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - x, 3);
+        ecrire(id, cible * e, dec, suffixe);
+        if (x < 1) requestAnimationFrame(pas);
+      }
+      requestAnimationFrame(pas);
+    });
+  }
+  function lancerCompteurs() { compteurs.forEach(function (f) { f(); }); compteurs = []; }
+
+  // Apparition douce des blocs au défilement
+  function observer() {
+    var elements = document.querySelectorAll(".apparait, .anim");
+    if (calme || !("IntersectionObserver" in window)) {
+      elements.forEach(function (e) { e.classList.add("visible"); }); lancerCompteurs(); return;
+    }
+    var io = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("visible");
+        if (en.target.classList.contains("indicateurs")) lancerCompteurs();
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.15 });
+    elements.forEach(function (e) { io.observe(e); });
+  }
+
   function afficher(data) {
     var k = data.indicateurs;
-    document.getElementById("k12").textContent = nf.format(k.victimes_12_mois);
-    document.getElementById("k30").textContent = nf.format(k.victimes_30_jours);
-    document.getElementById("kgr").textContent = nf.format(k.groupes_actifs_12_mois);
-    document.getElementById("kpart").textContent = k.part_mondiale_pourcent == null ? "–" :
-      String(k.part_mondiale_pourcent).replace(".", ",") + " %";
+    compter("k12", k.victimes_12_mois, 0, "");
+    compter("k30", k.victimes_30_jours, 0, "");
+    compter("kgr", k.groupes_actifs_12_mois, 0, "");
+    if (k.part_mondiale_pourcent == null) document.getElementById("kpart").textContent = "–";
+    else compter("kpart", k.part_mondiale_pourcent, 1, " %");
     if (k.evolution_pourcent != null) {
       var e = k.evolution_pourcent, s = e > 0 ? "+" : "";
       document.getElementById("kevo").innerHTML = '<span class="' + (e > 0 ? "hausse" : "baisse") + '">' +
@@ -265,6 +344,7 @@
     var maj = new Date(data.mise_a_jour);
     document.getElementById("maj").textContent = "Dernière mise à jour : " +
       maj.toLocaleDateString("fr-CH", { day: "numeric", month: "long", year: "numeric" }) + ".";
+    observer();
     envoyerHauteur();
   }
 
@@ -292,6 +372,7 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(afficher)
     .catch(function () {
+      document.querySelectorAll(".apparait").forEach(function (e) { e.classList.add("visible"); });
       document.getElementById("contenu").innerHTML = '<p class="erreur">Les statistiques sont momentanément indisponibles. Merci de réessayer plus tard.</p>';
       envoyerHauteur();
     });
