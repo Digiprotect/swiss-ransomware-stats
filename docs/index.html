@@ -281,8 +281,15 @@
     if (!gm.hidden) graphiqueMois(gm, data.par_mois);
     if (!gg.hidden) graphiqueGroupes(gg, data.groupes_12_mois, data.autres_groupes_12_mois);
   }
-  var minuteur;
-  window.addEventListener("resize", function () { clearTimeout(minuteur); minuteur = setTimeout(function () { dessiner(); envoyerHauteur(); }, 150); });
+  var minuteur, derniereLargeur = window.innerWidth;
+  window.addEventListener("resize", function () {
+    clearTimeout(minuteur);
+    minuteur = setTimeout(function () {
+      // On ne redessine que si la largeur change (un changement de hauteur du cadre ne doit rien déclencher)
+      if (window.innerWidth !== derniereLargeur) { derniereLargeur = window.innerWidth; dessiner(); }
+      envoyerHauteur();
+    }, 150);
+  });
 
   var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function ecrire(id, v, dec, suffixe) {
@@ -361,12 +368,17 @@
   });
 
   // Permet à la page Odoo d'ajuster la hauteur du cadre automatiquement
+  // On mesure le contenu lui-même (et pas la fenêtre), sinon le cadre grandit sans fin
+  var derniereHauteur = 0;
   function envoyerHauteur() {
-    if (window.parent !== window) {
-      window.parent.postMessage({ digiprotectStatsHauteur: document.documentElement.scrollHeight }, "*");
-    }
+    if (window.parent === window) return;
+    var h = Math.ceil(document.querySelector("main").getBoundingClientRect().height);
+    if (Math.abs(h - derniereHauteur) < 2) return;
+    derniereHauteur = h;
+    window.parent.postMessage({ digiprotectStatsHauteur: h }, "*");
   }
-  window.addEventListener("resize", envoyerHauteur);
+  if ("ResizeObserver" in window) new ResizeObserver(envoyerHauteur).observe(document.querySelector("main"));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(envoyerHauteur);
 
   fetch("data.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
