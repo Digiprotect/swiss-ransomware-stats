@@ -1,0 +1,158 @@
+{
+  "mise_a_jour": "2026-12-15T09:30:32Z",
+  "source": {
+    "nom": "RansomLook",
+    "url": "https://www.ransomlook.io",
+    "licence": "CC BY 4.0"
+  },
+  "indicateurs": {
+    "victimes_12_mois": 97,
+    "victimes_12_mois_precedents": 33,
+    "evolution_pourcent": 194,
+    "victimes_30_jours": 32,
+    "groupes_actifs_12_mois": 33,
+    "part_mondiale_pourcent": 0.8
+  },
+  "par_mois": [
+    {
+      "mois": "2024-12",
+      "victimes": 1
+    },
+    {
+      "mois": "2025-01",
+      "victimes": 2
+    },
+    {
+      "mois": "2025-02",
+      "victimes": 0
+    },
+    {
+      "mois": "2025-03",
+      "victimes": 4
+    },
+    {
+      "mois": "2025-04",
+      "victimes": 5
+    },
+    {
+      "mois": "2025-05",
+      "victimes": 3
+    },
+    {
+      "mois": "2025-06",
+      "victimes": 2
+    },
+    {
+      "mois": "2025-07",
+      "victimes": 0
+    },
+    {
+      "mois": "2025-08",
+      "victimes": 2
+    },
+    {
+      "mois": "2025-09",
+      "victimes": 3
+    },
+    {
+      "mois": "2025-10",
+      "victimes": 5
+    },
+    {
+      "mois": "2025-11",
+      "victimes": 6
+    },
+    {
+      "mois": "2025-12",
+      "victimes": 3
+    },
+    {
+      "mois": "2026-01",
+      "victimes": 2
+    },
+    {
+      "mois": "2026-02",
+      "victimes": 2
+    },
+    {
+      "mois": "2026-03",
+      "victimes": 3
+    },
+    {
+      "mois": "2026-04",
+      "victimes": 3
+    },
+    {
+      "mois": "2026-05",
+      "victimes": 4
+    },
+    {
+      "mois": "2026-06",
+      "victimes": 4
+    },
+    {
+      "mois": "2026-07",
+      "victimes": 7
+    },
+    {
+      "mois": "2026-08",
+      "victimes": 8
+    },
+    {
+      "mois": "2026-09",
+      "victimes": 9
+    },
+    {
+      "mois": "2026-10",
+      "victimes": 16
+    },
+    {
+      "mois": "2026-11",
+      "victimes": 11
+    },
+    {
+      "mois": "2026-12",
+      "victimes": 26
+    }
+  ],
+  "groupes_12_mois": [
+    {
+      "groupe": "the gentlemen",
+      "victimes": 14
+    },
+    {
+      "groupe": "ven0m",
+      "victimes": 12
+    },
+    {
+      "groupe": "payload",
+      "victimes": 6
+    },
+    {
+      "groupe": "inc ransom",
+      "victimes": 6
+    },
+    {
+      "groupe": "safepay",
+      "victimes": 6
+    },
+    {
+      "groupe": "aurora",
+      "victimes": 6
+    },
+    {
+      "groupe": "n0n",
+      "victimes": 4
+    },
+    {
+      "groupe": "lockbit5",
+      "victimes": 3
+    }
+  ],
+  "autres_groupes_12_mois": 40,
+  "methodes_detection": {
+    "domaine": 61,
+    "mention": 50,
+    "registre": 20
+  }
+}
