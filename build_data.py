@@ -219,6 +219,35 @@ def detecter_suisse(annonce, zefix):
     return None
 
 
+# Type d'organisation, deviné à partir du nom puis de la description (aucun nom n'est publié)
+SECTEURS = [
+    ("Administration publique", r"\b(commune|gemeinde|stadt|ville de|municipal|canton|kanton|administration|verwaltung des|amt f[uü]r)\b|\.admin\.ch|\b(?:[a-z0-9-]+\.)+(zh|be|lu|ur|sz|ow|nw|gl|zg|fr|so|bs|bl|sh|ar|ai|sg|gr|ag|tg|ti|vd|vs|ne|ge|ju)\.ch\b"),
+    ("Santé", r"\b(clinique|klinik|clinic|h[oô]pital|hospital|spital|m[ée]dical|medizin|dental|dentaire|zahnarzt|pharma\w*|apotheke|pharmacie|sant[ée]|health\w*|praxis|ems|pflege\w*|physio\w*|laborator\w*)\b"),
+    ("Juridique", r"\b(avocats?|anw[aä]lte?|rechtsanw\w*|law|legal|notaires?|notar\w*|attorneys?)\b"),
+    ("Fiduciaire et comptabilité", r"\b(fiduciaire|treuhand\w*|fiduciaria|accounting|comptab\w*|revision\w*|tax|steuer\w*)\b"),
+    ("Finance et assurance", r"\b(bank|banque|banca|finance|financial|capital|invest\w*|asset|wealth|verm[oö]gen\w*|versicherung\w*|assurances?|insurance|courtage)\b"),
+    ("Construction et architecture", r"(\bbau(?!m)\w*|\w+bau\b|\bconstruction\w*|\barchitect\w*|\barchitekt\w*|\bing[ée]nieur\w*|\bg[ée]nie civil|\bsanit[aä]r\w*|\bchauffage|\bheizung|\bmenuiserie|\bschreinerei|\bzimmerei|\bmaçonnerie)"),
+    ("Immobilier", r"\b(immobili\w*|real estate|r[ée]gie|liegenschaft\w*|property|properties)\b"),
+    ("Industrie", r"\b(manufactur\w*|industri\w*|mechani\w*|m[ée]canique|metall\w*|maschinen\w*|machines?|fabrication|fabrik|plastics?|kunststoff\w*|engineering|precision|pr[ée]cision|horlog\w*|uhren|watch\w*|chemi\w*|chimie)\b"),
+    ("Informatique et technologie", r"\b(software|informatique|it services|technolog\w*|digital|systems|solutions|data|cloud|telecom\w*|computer\w*|cyber)\b"),
+    ("Énergie", r"\b(energie|energy|[ée]nergie|solar|solaire|elektr\w*|[ée]lectri\w*|power|strom)\b"),
+    ("Transport et logistique", r"\b(transport\w*|logisti\w*|spedition|freight|cargo|shipping)\b"),
+    ("Éducation", r"\b([ée]cole|schule|school|universit\w*|hochschule|college|gymnase|formation|education|bildung)\b"),
+    ("Hôtellerie et restauration", r"\b(h[oô]tel\w*|restaurant\w*|gastro\w*|tourism\w*|tourisme)\b"),
+    ("Commerce", r"\b(retail|shop|store|commerce|handel\w*|distribution|trading|grossiste|wholesale|vente)\b"),
+    ("Fondations et associations", r"\b(stiftung|fondation|foundation|association|verein|fondazione)\b"),
+]
+SECTEURS = [(nom, re.compile(motif, re.I)) for nom, motif in SECTEURS]
+
+
+def deviner_secteur(nom, site, description):
+    for texte in (f"{nom} {site}", description):
+        for secteur, motif in SECTEURS:
+            if motif.search(texte or ""):
+                return secteur
+    return "Organisation"
+
+
 # ---------------------------------------------------------------- calculs
 
 def calculer(annonces, zefix, aujourd_hui, nb_mois, chemin_liste=None):
@@ -254,15 +283,16 @@ def calculer(annonces, zefix, aujourd_hui, nb_mois, chemin_liste=None):
             "methode": methode,
             "nom": p.get("post_title") or "",
             "site": p.get("website") or "",
+            "secteur": deviner_secteur(p.get("post_title") or "", p.get("website") or "", p.get("description") or ""),
         })
 
     # Liste privée de contrôle (jamais publiée)
     if chemin_liste:
         with open(chemin_liste, "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f, delimiter=";")
-            w.writerow(["date", "groupe", "methode", "nom", "site"])
+            w.writerow(["date", "groupe", "methode", "secteur", "nom", "site"])
             for v in victimes:
-                w.writerow([v["jour"], v["groupe"], v["methode"], v["nom"], v["site"]])
+                w.writerow([v["jour"], v["groupe"], v["methode"], v["secteur"], v["nom"], v["site"]])
 
     # Séries mensuelles
     liste_mois = [f"{a}-{m:02d}" for a, m in mois_a_couvrir(nb_mois, aujourd_hui)]
@@ -297,6 +327,11 @@ def calculer(annonces, zefix, aujourd_hui, nb_mois, chemin_liste=None):
         "par_mois": [{"mois": m, "victimes": ch_par_mois.get(m, 0)} for m in liste_mois],
         "groupes_12_mois": top,
         "autres_groupes_12_mois": autres,
+        # 10 dernières victimes : uniquement date, type d'organisation et groupe (aucun nom, aucun site)
+        "dernieres_attaques": [
+            {"date": v["jour"].isoformat(), "secteur": v["secteur"], "groupe": v["groupe"]}
+            for v in sorted(victimes, key=lambda v: v["jour"], reverse=True)[:10]
+        ],
         "methodes_detection": dict(Counter(v["methode"] for v in victimes)),
     }
 
