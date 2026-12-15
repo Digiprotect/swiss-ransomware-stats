@@ -1,5 +1,5 @@
 {
-  "mise_a_jour": "2026-12-15T09:30:32Z",
+  "mise_a_jour": "2026-12-15T10:17:42Z",
   "source": {
     "nom": "RansomLook",
     "url": "https://www.ransomlook.io",
@@ -150,6 +150,58 @@
     }
   ],
   "autres_groupes_12_mois": 40,
+  "dernieres_attaques": [
+    {
+      "date": "2026-12-13",
+      "secteur": "Finance et assurance",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-13",
+      "secteur": "Informatique et technologie",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-13",
+      "secteur": "Finance et assurance",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-13",
+      "secteur": "Administration publique",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-10",
+      "secteur": "Industrie",
+      "groupe": "the gentlemen"
+    },
+    {
+      "date": "2026-12-10",
+      "secteur": "Informatique et technologie",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-10",
+      "secteur": "Informatique et technologie",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-10",
+      "secteur": "Informatique et technologie",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-10",
+      "secteur": "Santé",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-10",
+      "secteur": "Santé",
+      "groupe": "ven0m"
+    }
+  ],
   "methodes_detection": {
     "domaine": 61,
     "mention": 50,
