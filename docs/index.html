@@ -80,6 +80,24 @@
     font-size: 0.85rem; padding: 7px 11px; border-radius: 8px; white-space: nowrap;
     transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .12s; }
   .infobulle.visible { opacity: 1; }
+  .fil { list-style: none; margin: 0; padding: 0; }
+  .fil li { display: grid; grid-template-columns: 150px 1fr auto; gap: 16px; align-items: center;
+    padding: 12px 4px; border-bottom: 1px solid var(--trait); }
+  .fil li:last-child { border-bottom: 0; }
+  .fil .quand { color: var(--texte-secondaire); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .fil .quand b { display: block; color: var(--texte-doux); font-weight: 500; }
+  .fil .secteur { display: flex; align-items: center; gap: 10px; color: var(--texte); font-weight: 500; }
+  .fil .puce { width: 7px; height: 7px; border-radius: 50%; background: rgba(169, 203, 234, 0.45); flex: none; }
+  .fil li:first-child .puce { background: var(--rouge); animation: pulse 2.4s infinite; }
+  .fil .groupe { font-size: 0.82rem; color: var(--bleu-clair); border: 1px solid rgba(169, 203, 234, 0.25);
+    border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .anim-fil li { opacity: 0; transform: translateX(-8px); }
+  .anim-fil.visible li { opacity: 1; transform: none; transition: opacity .5s ease var(--d, 0ms), transform .5s ease var(--d, 0ms); }
+  @media (max-width: 600px) {
+    .fil li { grid-template-columns: 1fr auto; gap: 4px 12px; }
+    .fil .quand { grid-column: 1 / -1; }
+    .fil .quand b { display: inline; margin-right: 6px; }
+  }
   table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--trait); }
   th:last-child, td:last-child { text-align: right; }
@@ -97,7 +115,8 @@
   @media (max-width: 420px) { .tuile .valeur { font-size: 1.8rem; } .bloc { padding: 18px; } }
   @media (prefers-reduced-motion: reduce) {
     .apparait, .anim .barre { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .point { animation: none; } .tuile { transition: none; }
+    .point, .fil li:first-child .puce { animation: none; } .tuile { transition: none; }
+    .anim-fil li { opacity: 1 !important; transform: none !important; }
   }
 </style>
 </head>
@@ -112,6 +131,12 @@
   </div>
 
   <div id="contenu">
+    <section class="bloc apparait" id="bloc-dernieres">
+      <div class="bloc-tete">
+        <div><h2>Dernières attaques revendiquées</h2><p class="sous-titre">Les 10 victimes suisses les plus récentes, sans nom ni site</p></div>
+      </div>
+      <ul class="fil anim-fil" id="liste-dernieres"></ul>
+    </section>
     <section class="indicateurs apparait" aria-label="Chiffres clés">
       <div class="tuile"><div class="valeur" id="k12">–</div><div class="libelle">victimes suisses sur les 12 derniers mois</div><div class="detail" id="kevo"></div></div>
       <div class="tuile"><div class="valeur" id="k30">–</div><div class="libelle">victimes sur les 30 derniers jours</div></div>
@@ -314,7 +339,7 @@
 
   // Apparition douce des blocs au défilement
   function observer() {
-    var elements = document.querySelectorAll(".apparait, .anim");
+    var elements = document.querySelectorAll(".apparait, .anim, .anim-fil");
     if (calme || !("IntersectionObserver" in window)) {
       elements.forEach(function (e) { e.classList.add("visible"); }); lancerCompteurs(); return;
     }
@@ -329,7 +354,31 @@
     elements.forEach(function (e) { io.observe(e); });
   }
 
+  function afficherDernieres(liste) {
+    var ul = document.getElementById("liste-dernieres");
+    if (!liste || !liste.length) { document.getElementById("bloc-dernieres").hidden = true; return; }
+    var aujourdhui = new Date(); aujourdhui.setHours(0, 0, 0, 0);
+    liste.forEach(function (a, i) {
+      var p = a.date.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+      var jours = Math.round((aujourdhui - d) / 86400000);
+      var rel = jours <= 0 ? "aujourd'hui" : jours === 1 ? "hier" : "il y a " + jours + " jours";
+      var li = document.createElement("li");
+      li.style.setProperty("--d", (i * 70) + "ms");
+      var q = document.createElement("div"); q.className = "quand";
+      var b = document.createElement("b"); b.textContent = +p[2] + " " + MOIS_COURTS[+p[1] - 1] + " " + p[0];
+      q.appendChild(b); q.appendChild(document.createTextNode(rel));
+      var s = document.createElement("div"); s.className = "secteur";
+      var pu = document.createElement("span"); pu.className = "puce";
+      s.appendChild(pu); s.appendChild(document.createTextNode(a.secteur));
+      var g = document.createElement("span"); g.className = "groupe"; g.textContent = a.groupe;
+      g.title = "Groupe de hackers qui revendique l'attaque";
+      li.appendChild(q); li.appendChild(s); li.appendChild(g);
+      ul.appendChild(li);
+    });
+  }
+
   function afficher(data) {
+    afficherDernieres(data.dernieres_attaques);
     var k = data.indicateurs;
     compter("k12", k.victimes_12_mois, 0, "");
     compter("k30", k.victimes_30_jours, 0, "");
