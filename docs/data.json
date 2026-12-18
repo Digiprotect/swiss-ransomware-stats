@@ -1,16 +1,16 @@
 {
-  "mise_a_jour": "2026-12-17T05:03:45Z",
+  "mise_a_jour": "2026-12-18T05:03:40Z",
   "source": {
     "nom": "RansomLook",
     "url": "https://www.ransomlook.io",
     "licence": "CC BY 4.0"
   },
   "indicateurs": {
-    "victimes_12_mois": 98,
+    "victimes_12_mois": 99,
     "victimes_12_mois_precedents": 33,
-    "evolution_pourcent": 197,
-    "victimes_30_jours": 33,
-    "groupes_actifs_12_mois": 34,
+    "evolution_pourcent": 200,
+    "victimes_30_jours": 34,
+    "groupes_actifs_12_mois": 35,
     "part_mondiale_pourcent": 0.8
   },
   "par_mois": [
@@ -112,7 +112,7 @@
     },
     {
       "mois": "2026-12",
-      "victimes": 27
+      "victimes": 28
     }
   ],
   "groupes_12_mois": [
@@ -149,8 +149,13 @@
       "victimes": 3
     }
   ],
-  "autres_groupes_12_mois": 41,
+  "autres_groupes_12_mois": 42,
   "dernieres_attaques": [
+    {
+      "date": "2026-12-17",
+      "secteur": "Informatique et technologie",
+      "groupe": "syntax"
+    },
     {
       "date": "2026-12-16",
       "secteur": "Commerce",
@@ -195,16 +200,11 @@
       "date": "2026-12-10",
       "secteur": "Informatique et technologie",
       "groupe": "ven0m"
-    },
-    {
-      "date": "2026-12-10",
-      "secteur": "Santé",
-      "groupe": "ven0m"
     }
   ],
   "methodes_detection": {
     "domaine": 62,
-    "mention": 50,
+    "mention": 51,
     "registre": 20
   }
 }
