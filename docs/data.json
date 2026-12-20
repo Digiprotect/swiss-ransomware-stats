@@ -1,17 +1,17 @@
 {
-  "mise_a_jour": "2026-12-19T04:57:29Z",
+  "mise_a_jour": "2026-12-20T04:57:57Z",
   "source": {
     "nom": "RansomLook",
     "url": "https://www.ransomlook.io",
     "licence": "CC BY 4.0"
   },
   "indicateurs": {
-    "victimes_12_mois": 100,
+    "victimes_12_mois": 106,
     "victimes_12_mois_precedents": 33,
-    "evolution_pourcent": 203,
-    "victimes_30_jours": 35,
+    "evolution_pourcent": 221,
+    "victimes_30_jours": 39,
     "groupes_actifs_12_mois": 35,
-    "part_mondiale_pourcent": 0.8
+    "part_mondiale_pourcent": 0.9
   },
   "par_mois": [
     {
@@ -112,17 +112,17 @@
     },
     {
       "mois": "2026-12",
-      "victimes": 29
+      "victimes": 35
     }
   ],
   "groupes_12_mois": [
     {
-      "groupe": "the gentlemen",
-      "victimes": 14
+      "groupe": "ven0m",
+      "victimes": 18
     },
     {
-      "groupe": "ven0m",
-      "victimes": 12
+      "groupe": "the gentlemen",
+      "victimes": 14
     },
     {
       "groupe": "payload",
@@ -152,6 +152,36 @@
   "autres_groupes_12_mois": 43,
   "dernieres_attaques": [
     {
+      "date": "2026-12-20",
+      "secteur": "Administration publique",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-20",
+      "secteur": "Administration publique",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-20",
+      "secteur": "Administration publique",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-20",
+      "secteur": "Juridique",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-20",
+      "secteur": "Administration publique",
+      "groupe": "ven0m"
+    },
+    {
+      "date": "2026-12-20",
+      "secteur": "Santé",
+      "groupe": "ven0m"
+    },
+    {
       "date": "2026-12-18",
       "secteur": "Administration publique",
       "groupe": "bavacai"
@@ -170,40 +200,10 @@
       "date": "2026-12-13",
       "secteur": "Finance et assurance",
       "groupe": "ven0m"
-    },
-    {
-      "date": "2026-12-13",
-      "secteur": "Informatique et technologie",
-      "groupe": "ven0m"
-    },
-    {
-      "date": "2026-12-13",
-      "secteur": "Finance et assurance",
-      "groupe": "ven0m"
-    },
-    {
-      "date": "2026-12-13",
-      "secteur": "Administration publique",
-      "groupe": "ven0m"
-    },
-    {
-      "date": "2026-12-10",
-      "secteur": "Industrie",
-      "groupe": "the gentlemen"
-    },
-    {
-      "date": "2026-12-10",
-      "secteur": "Informatique et technologie",
-      "groupe": "ven0m"
-    },
-    {
-      "date": "2026-12-10",
-      "secteur": "Informatique et technologie",
-      "groupe": "ven0m"
     }
   ],
   "methodes_detection": {
-    "domaine": 63,
+    "domaine": 69,
     "mention": 51,
     "registre": 20
   }
