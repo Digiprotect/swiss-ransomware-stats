@@ -1,16 +1,16 @@
 {
-  "mise_a_jour": "2026-12-23T05:11:10Z",
+  "mise_a_jour": "2026-12-24T05:13:01Z",
   "source": {
     "nom": "RansomLook",
     "url": "https://www.ransomlook.io",
     "licence": "CC BY 4.0"
   },
   "indicateurs": {
-    "victimes_12_mois": 107,
+    "victimes_12_mois": 108,
     "victimes_12_mois_precedents": 33,
-    "evolution_pourcent": 224,
+    "evolution_pourcent": 227,
     "victimes_30_jours": 39,
-    "groupes_actifs_12_mois": 36,
+    "groupes_actifs_12_mois": 37,
     "part_mondiale_pourcent": 0.9
   },
   "par_mois": [
@@ -112,7 +112,7 @@
     },
     {
       "mois": "2026-12",
-      "victimes": 36
+      "victimes": 37
     }
   ],
   "groupes_12_mois": [
@@ -149,8 +149,13 @@
       "victimes": 3
     }
   ],
-  "autres_groupes_12_mois": 44,
+  "autres_groupes_12_mois": 45,
   "dernieres_attaques": [
+    {
+      "date": "2026-12-23",
+      "secteur": "Organisation",
+      "groupe": "falcon"
+    },
     {
       "date": "2026-12-21",
       "secteur": "Santé",
@@ -195,16 +200,11 @@
       "date": "2026-12-17",
       "secteur": "Informatique et technologie",
       "groupe": "syntax"
-    },
-    {
-      "date": "2026-12-16",
-      "secteur": "Commerce",
-      "groupe": "memory hole"
     }
   ],
   "methodes_detection": {
     "domaine": 70,
     "mention": 51,
-    "registre": 20
+    "registre": 21
   }
 }
