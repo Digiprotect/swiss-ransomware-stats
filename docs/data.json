@@ -1,5 +1,5 @@
 {
-  "mise_a_jour": "2026-12-27T05:07:04Z",
+  "mise_a_jour": "2026-12-28T05:28:33Z",
   "source": {
     "nom": "RansomLook",
     "url": "https://www.ransomlook.io",
@@ -11,7 +11,7 @@
     "evolution_pourcent": 227,
     "victimes_30_jours": 37,
     "groupes_actifs_12_mois": 37,
-    "part_mondiale_pourcent": 0.9
+    "part_mondiale_pourcent": 0.8
   },
   "par_mois": [
     {
