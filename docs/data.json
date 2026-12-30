@@ -1,17 +1,17 @@
 {
-  "mise_a_jour": "2026-12-29T06:02:18Z",
+  "mise_a_jour": "2026-12-30T05:16:41Z",
   "source": {
     "nom": "RansomLook",
     "url": "https://www.ransomlook.io",
     "licence": "CC BY 4.0"
   },
   "indicateurs": {
-    "victimes_12_mois": 109,
-    "victimes_12_mois_precedents": 33,
-    "evolution_pourcent": 230,
+    "victimes_12_mois": 107,
+    "victimes_12_mois_precedents": 35,
+    "evolution_pourcent": 206,
     "victimes_30_jours": 38,
     "groupes_actifs_12_mois": 38,
-    "part_mondiale_pourcent": 0.9
+    "part_mondiale_pourcent": 0.8
   },
   "par_mois": [
     {
@@ -145,11 +145,11 @@
       "victimes": 4
     },
     {
-      "groupe": "lockbit5",
+      "groupe": "akira",
       "victimes": 3
     }
   ],
-  "autres_groupes_12_mois": 46,
+  "autres_groupes_12_mois": 44,
   "dernieres_attaques": [
     {
       "date": "2026-12-28",
