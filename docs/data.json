@@ -1,16 +1,16 @@
 {
-  "mise_a_jour": "2026-12-30T05:16:41Z",
+  "mise_a_jour": "2026-12-31T05:16:26Z",
   "source": {
     "nom": "RansomLook",
     "url": "https://www.ransomlook.io",
     "licence": "CC BY 4.0"
   },
   "indicateurs": {
-    "victimes_12_mois": 107,
+    "victimes_12_mois": 108,
     "victimes_12_mois_precedents": 35,
-    "evolution_pourcent": 206,
+    "evolution_pourcent": 209,
     "victimes_30_jours": 38,
-    "groupes_actifs_12_mois": 38,
+    "groupes_actifs_12_mois": 39,
     "part_mondiale_pourcent": 0.8
   },
   "par_mois": [
@@ -112,7 +112,7 @@
     },
     {
       "mois": "2026-12",
-      "victimes": 38
+      "victimes": 39
     }
   ],
   "groupes_12_mois": [
@@ -149,8 +149,13 @@
       "victimes": 3
     }
   ],
-  "autres_groupes_12_mois": 44,
+  "autres_groupes_12_mois": 45,
   "dernieres_attaques": [
+    {
+      "date": "2026-12-31",
+      "secteur": "Santé",
+      "groupe": "everest"
+    },
     {
       "date": "2026-12-28",
       "secteur": "Administration publique",
@@ -195,16 +200,11 @@
       "date": "2026-12-20",
       "secteur": "Santé",
       "groupe": "ven0m"
-    },
-    {
-      "date": "2026-12-18",
-      "secteur": "Administration publique",
-      "groupe": "bavacai"
     }
   ],
   "methodes_detection": {
     "domaine": 71,
     "mention": 51,
-    "registre": 21
+    "registre": 22
   }
 }
