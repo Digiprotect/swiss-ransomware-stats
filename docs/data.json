@@ -1,5 +1,5 @@
 {
-  "mise_a_jour": "2026-12-31T05:16:26Z",
+  "mise_a_jour": "2027-01-01T05:18:23Z",
   "source": {
     "nom": "RansomLook",
     "url": "https://www.ransomlook.io",
@@ -9,15 +9,11 @@
     "victimes_12_mois": 108,
     "victimes_12_mois_precedents": 35,
     "evolution_pourcent": 209,
-    "victimes_30_jours": 38,
+    "victimes_30_jours": 35,
     "groupes_actifs_12_mois": 39,
     "part_mondiale_pourcent": 0.8
   },
   "par_mois": [
-    {
-      "mois": "2024-12",
-      "victimes": 1
-    },
     {
       "mois": "2025-01",
       "victimes": 2
@@ -113,6 +109,10 @@
     {
       "mois": "2026-12",
       "victimes": 39
+    },
+    {
+      "mois": "2027-01",
+      "victimes": 0
     }
   ],
   "groupes_12_mois": [
@@ -203,7 +203,7 @@
     }
   ],
   "methodes_detection": {
-    "domaine": 71,
+    "domaine": 70,
     "mention": 51,
     "registre": 22
   }
